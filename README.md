@@ -56,13 +56,3 @@ Install dependencies:
 
 
 Modify these constants in the script to adjust behavior.
-
-## Demo Video
-
-A separate MP4 file (SID530297628_Ass1a.mp4) is included in the submission. It demonstrates:
-
-1. Brief explanation of my implementation.
-
-2. The resulting output video with arrows overlaid.
-
-**AI declaration**: I used ChatGPT 5 to format my md file and to fix bugs in my code. All ideas and implementation is my original work. 
