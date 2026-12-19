@@ -1,58 +1,21 @@
-# COMP3419 Assignment 1a — Motion Estimation (Macroblock Matching)
+# Motion estimation with macroblock matching
 
-SID: 530297628
-This document shows the requirements and steps to run my project. 
+**Python · Computer vision**
 
-## Requirements
-I tested this implementation with:
-- Python 3.10+
-- OpenCV (cv2)
-- NumPy
+How can a sequence of still images reveal movement? This project estimates displacement between video frames by matching blocks of pixels.
 
-Install dependencies:
-``` pip install opencv-python numpy ```
+## Reading a motion vector
 
-## Input / Output
-- Input video: monkey.avi (provided by the assignment. This must be placed in the project root).
-- Output video: Generated in the outputs/ folder as monkey_out.avi.
-- Optional debug frames: If SAVE_DEBUG_FRAMES=True, processed PNGs will be written into outputs/. This takes more storage space, but I used it for debugging.
+A block in one frame is compared with candidate regions in another. The offset to the selected match gives a motion vector. For example, under a right-positive coordinate convention, a match from x = 40 to x = 46 represents a horizontal displacement of six pixels.
 
-## How to Run
-1. Place monkey.avi is in the same directory as the code.
-2. Run the main script:
-```python main.py```
-3. The program will:
-- Load all frames from monkey.avi.
-- Compute block-based motion vectors using SSD matching.
-- Filter noisy vectors (based on variance, blue-screen suppression, SSD thresholds).
-- Overlay colored arrows (green/yellow/red by magnitude) on the original frames.
-- Save the final annotated video to outputs/monkey_out.avi.
+## Where matching becomes ambiguous
 
-## Files
-- main.py – main program (contains algorithm + runner).
+- **Flat regions** can have many equally plausible matches.
+- **Repeating textures** can produce a convincing match at the wrong position.
+- **Occlusion** can remove the corresponding region from the next frame entirely.
 
-- helper_function.py – helper module for arrow drawing (provided/modified).
+A useful way to assess the estimates is to compare motion around a distinctive corner with motion on a uniform background.
 
-- outputs/ – directory where results are saved.
+---
 
-- README.txt.
-
-- SID530297628_Ass1a.mp4 – demo recording.
-
-## Parameters (Tunable in code)
-- k: Half block size (default 9 → 19×19 blocks).
-
-- stride: Step between block centroids.
-
-- search_radius: Window size for candidate search.
-
-- VAR_THRESH: Minimum variance to keep a block.
-
-- MIN_MAG: Minimum arrow length to visualize.
-
-- HSV_BLUE_LOWER / HSV_BLUE_UPPER: Range for background masking.
-
-- tmin_pct / tmax_pct: Percentiles for SSD filtering.
-
-
-Modify these constants in the script to adjust behavior.
+[More projects by Vedang Goyal](https://github.com/weydoo)
